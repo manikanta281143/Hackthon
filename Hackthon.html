@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hackathon</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+header{
+   position: sticky;
+      top:0;
+}
+    .header-container {
+      background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+      height: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 15px;
+      color: rgb(255, 255, 255);
+      border-radius: 2px;
+      border: 1px solid rgb(77, 73, 73);
+      
+    }
+
+    .header-container span {
+      color: #d180a9;
+    }
+
+    .nav-bar ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-bar li a {
+      text-decoration: none;
+      font-weight: bold;
+      color: rgb(255, 255, 255);
+      font-size: 16px;
+    }
+
+    .nav-bar li button {
+      border-radius: 4px;
+      background-color: rgb(245, 223, 111);
+      padding: 5px 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .T-icon {
+      font-size: 24px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Responsive Styling */
+    @media only screen and (max-width: 698px) {
+      .nav-bar {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background-color: black;
+        width: 100%;
+        z-index: 100;
+      }
+
+      .nav-bar ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+      }
+
+      .T-icon {
+        display: block;
+      }
+
+      .nav-bar.show {
+        display: block;
+      }
+       .info h3 {
+      padding-top: 60px;
+      font-size:larger ;
+      position: absolute;
+      margin: 0 -100px;
+    }
+      .info {
+      background-image: url("https://images.unsplash.com/photo-1536242918817-db5e93c7a0e4?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-repeat: no-repeat;
+      background-size: cover;
+      /* height: 500px; */
+      margin-top: 0;
+      color: rgb(255, 255, 255);
+      margin-top: -30px;
+
+    }
+
+   
+    .info h1{
+      padding-top: 200px;
+      text-transform: uppercase;
+      text-align: center;
+       margin: 0 -100px;
+    }
+    .Domains {
+      font-size: 50px;
+      color: rgb(108, 169, 244);
+      /* margin-left: 500px; */
+      text-align: center;
+
+    }
+    
+    }
+
+    .info {
+      background: rgba(255, 255, 255, 0.3) url("https://images.unsplash.com/photo-1536242918817-db5e93c7a0e4?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 600px;
+      margin-top: 0;
+      color: #ffffff;
+      margin-top: -30px;
+      font-size: 20px;
+    }
+
+    .info h3 {
+      padding-top: 60px;
+      padding-left: 200px;
+      padding-right: 200px;
+      text-transform: uppercase;
+      text-align: center;
+      font-size: 20px;
+    }
+    .info h1{
+      padding-top: 200px;
+      padding-left: 200px;
+      padding-right: 200px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      overflow-x: auto;
+    background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+
+    }
+
+    .card1 {
+      background-color: rgb(204, 210, 215);
+      box-shadow: 0 0 10px rgb(44, 44, 44);
+      cursor: pointer;
+      margin-top: 50px;
+      width: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      padding-bottom: 10px;
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-top: 10px;
+      margin-bottom: 50px ;
+    
+    }
+
+    .image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px smoke white;
+    }
+
+    .card1>button {
+      margin-left: 160px;
+      border-radius: 10px;
+      border-color: #b0b0b0;
+       padding: 10px 10px;
+       margin-top: 20px;
+     
+    }
+
+    .Domains {
+      font-size: 50px;
+      text-align: center;
+      margin: 15px 15px;
+      text-transform: uppercase;
+
+    }
+
+    .card1:hover {
+
+      transform: scale(1.04) translateY(-20px);
+      background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+      color: white;
+      
+    }
+
+    button:hover {
+      background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+      color: white;
+      
+    }
+    /* .newsletter {
+            background-image: linear-gradient(55deg,rgb(255, 239, 149),#dadada,rgb(255, 239, 146));
+            color: rgb(0, 0, 0);
+            padding: 48px;
+            text-align: center;
+            border-radius: 10px;
+            border:none;
+            box-shadow: #aaa;
+        }
+        .newsletter p {
+            max-width: 500px;
+            margin:auto;
+        }
+        .email{
+         font-size: 20px;
+         border-radius: 3px;
+        }
+        .container button{
+          font-size: 20px;
+         border-radius: 3px; 
+        }
+         footer {
+            background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+            color: white;
+            padding: 48px 32px;
+        }
+        
+        .footer-content {
+            display: flex;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+
+        
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 32px;
+        }
+        .footer-column p{
+            text-align: left;
+            padding-right: 250px;
+        }
+        .footer-column ul{
+            padding-left: 10px;
+        }
+       
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(184, 232, 8, 0.1);
+            border-radius: 50%;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background-color: #aaa;
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 16px;
+        }
+         */
+
+    .newsletter {
+        background-image: linear-gradient(55deg, #000000, #f0e787, #000000);
+        color: white;
+        padding: 48px;
+        text-align: center;
+    }
+
+    .newsletter p {
+        max-width: 500px;
+        margin: auto;
+    }
+    .about-head h1{
+      text-align: center;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 50px;
+       margin: 15px 15px;
+    }
+    .about {
+            display: flex;
+            gap: 50px;
+            padding: 20px;
+            box-sizing: border-box;
+           background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+        }
+        
+        .about img {
+            width: 450px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .about p {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 70px;
+            color: white;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .about {
+                flex-direction: column;
+                gap: 20px;
+                margin-right: 0;
+                align-items: center;
+            }
+            
+            .about img {
+                width: 100%;
+                height: auto;
+                max-width: 400px;
+            }
+            
+            .about p {
+                margin-top: 0;
+                font-size: 16px;
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about p {
+                font-size: 14px;
+            }
+        }
+
+    footer {
+        background: linear-gradient(50deg, #1e1e1f, rgb(72, 72, 72), rgb(2, 2, 2));
+        color: white;
+        padding: 48px 32px;
+    }
+
+    .footer-content {
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap; /* allows stacking in smaller screens */
+        margin-bottom: 48px;
+    }
+
+    .footer-column {
+        flex: 1 1 250px;
+        min-width: 200px;
+    }
+
+    .footer-column h3 {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+
+    .footer-column p {
+        text-align: left;
+        padding-right: 20px;
+    }
+
+    .footer-column ul {
+        padding-left: 10px;
+        list-style: none;
+    }
+
+    .footer-column ul li {
+        margin-bottom: 8px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(184, 232, 8, 0.1);
+        border-radius: 50%;
+        color: white;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        font-size: 16px;
+    }
+
+    /* 📱 Mobile responsiveness */
+    @media (max-width: 768px) {
+        .newsletter {
+            padding: 20px;
+        }
+
+        .footer-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .footer-column p,
+        .footer-column ul {
+            padding-right: 0;
+            text-align: center;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .newsletter h2 {
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .newsletter p {
+            font-size: 14px;
+            text-align: center;
+        }
+
+.footer-column1{
+  margin-right: 50px;
+}
+        .footer-column h3 {
+            font-size: 16px;
+              text-align: center;
+        }
+
+        .footer-bottom {
+            font-size: 12px;
+        }
+    }
+</style>
+
+  </style>
+</head>
+<body>
+
+  <header>
+  <div class="header-container" id="home">
+    <h1>Telangana State 2.O Hackathon 2<span>K</span>25</h1>
+    <button class="T-icon" id="mobileMenu">☰</button>
+    <div class="nav-bar" id="navBar">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#domain">Domain</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button><a href="hack.html">Register</a></button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="info">
+    <h1>HACKATHON</h1>
+    <h3>
+      A hackathon is a collaborative event, often time-bound, where individuals or teams come together to solve a problem or develop a project using technology.
+    </h3>
+  </div>
+   <h3 class="Domains" id="domain">Offered Domains</h3>
+    <div class="cards-container">
+      <div class="card1">
+        <div class="image">
+          <img
+            src="https://www.hdfcergo.com/images/default-source/cyber-insurance/types-of-vulnerability-in-cyber-security.jpg"
+            alt="Cyber-Security">
+        </div>
+        <h4>Cyber-Security</h4>
+        <p>The practice of protecting computer systems, networks, and data from digital attacks, theft, or damage</p>
+        
+        <button>Register</button>
+      </div>
+ <div class="card1">
+        <div class="image">
+          <img
+            src="https://www.xlncacademy.com/Blogs/admin/postimages/a02ef84e7525c7107f2f989197eb9d05.png"
+            alt="Generative Ai">
+        </div>
+        <h4>Generative Ai</h4>
+        <p>A subset of artificial intelligence focused on creating new content, such as text, images, audio, and videos</p>
+       
+        <button>Register</button>
+      </div>
+       <div class="card1">
+        <div class="image">
+          <img
+            src="https://www.simplilearn.com/ice9/free_resources_article_thumb/is_web_development_good_career.jpg"
+            alt="Web Application Development">
+        </div>
+        <h4>Web Application Development</h4>
+        <p> The process of creating software applications that are accessed and used through web browsers</p>
+       
+        <button>Register</button>
+      </div>
+       <div class="card1">
+        <div class="image">
+          <img
+            src="https://img.freepik.com/free-vector/app-development-banner_33099-1720.jpg"
+            alt="App Development">
+        </div>
+        <h4>App Development</h4>
+        <p>The process of creating software applications for devices like smartphones, tablets, and other mobile devices. </p><br>
+        <button>Register</button>
+      </div>
+       <div class="card1">
+        <div class="image">
+          <img
+            src="https://www.h2kinfosys.com/blog/wp-content/uploads/2018/04/Software-Testing-3.webp"
+            alt="Software-Testing">
+        </div>
+        <h4>Software-Testing</h4>
+        <p>The software development lifecycle that involves evaluating and verifying a software application to ensure it functions correctly, meets specified requirements, and is free of defects</p>
+        <button>Register</button>
+      </div>
+    </div>
+    <div class="about-head"  id="about"><h1>About</h1></div>
+    <div class="about">
+        <img class="img"
+            src="https://www.cpduk.co.uk/sites/default/files/news-imported/cpd-product-marketing-alliance-best-practices-hackathon.jpg"
+            alt="Hackathon">
+        <p>A hackathon is an intensive, time-bound event where individuals or teams come together to collaborate on
+            software
+            or hardware development projects. The word is a blend of "hack" (in the creative, problem-solving sense) and
+            "marathon," reflecting the fast-paced nature of these events. Hackathons typically last anywhere from a few
+            hours to several days and are often hosted by tech companies, universities, or communities to encourage
+            innovation, learning, and collaboration. Participants include developers, designers, product managers, and
+            even
+            non-technical contributors who work together to build prototypes, solve specific challenges, or explore new
+            technologies. At the end of the hackathon, teams usually pitch or demo their projects to judges or peers,
+            with
+            prizes awarded for creativity, functionality, impact, or technical difficulty. Beyond competition,
+            hackathons
+            are also a great way to network, gain hands-on experience, and turn ideas into reality in a short amount of
+            time.</p>
+    </div>
+</main>
+<footer>
+  <section class="newsletter">
+        <div class="container">
+            <h2>For any further Queries</h2>
+            <p>Contact our Resourcers for any Queries or Complaints</p><br>
+                <input type="email" placeholder="Enter valid email address" class="email">
+                <button type="submit">Enter</button>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Telangana State 2.O Hackathon 2K25</h3>
+                    <p>A hackathon is an event that brings together experts and creates a collaborative environment for solving a certain problem. While the majority of hackathons revolve around computer programming and IT, many other industries follow suit.</p>
+                    <div class="social-links">
+                     <!----  GOOGLE ICON  --->
+        <svg xmlns="https://www.w3.org/2000/svg" width="35" 
+            height="35" fill="currentColor" class="bi bi-google"
+            viewBox="0 0 16 16">
+
+            <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 
+            1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 
+            15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 
+            0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 
+            0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 
+            4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 
+            4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003
+            a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z" />
+        </svg>
+        <!---twitter--->
+                      <svg xmlns="https://www.w3.org/2000/svg" width="35" 
+            height="35" fill="currentColor" class="bi bi-twitter"
+            viewBox="0 0 16 16">
+
+            <path d="M5.026 15c6.038 0 9.341-5.003 
+            9.341-9.334 0-.14 0-.282-.006-.422A6.685 
+            6.685 0 0 0 16 3.542a6.658 6.658 0 0 
+            1-1.889.518 3.301 3.301 0 0 0 1.447-1.817
+            6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 
+            0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 
+            3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 
+            0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 
+            2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 
+            3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 
+            2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 
+            0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
+        </svg>
+            <!---- YOUTUBE ICON  --->
+        <svg xmlns="https://www.w3.org/2000/svg" width="35" 
+            height="35" fill="currentColor" class="bi bi-youtube"
+            viewBox="0 0 16 16">
+             <path d="M8.051 1.999h.089c.822.003 4.987.033 
+            6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172
+            .883.22 1.402l.01.104.022.26.008.104c.065.914.073
+            1.77.074 1.957v.075c-.001.194-.01 1.108-.082 
+            2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 
+            1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312
+            -5.569.334-6.18.335h-.142c-.309 0-1.587-.006
+            -2.927-.052l-.17-.006-.087-.004-.171-.007-.171
+            -.007c-1.11-.049 -2.167-.128-2.654-.26a2.007 
+            2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986
+            -.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 
+            1 0 7.68v-.123c.002-.215.01-.958.064-1.778l
+            .007-.103.003-.052.008-.104.022-.26.01-.104c
+            .048-.519.119-1.023.22-1.402a2.007 2.007 0 0 
+            1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17
+            -.007.172-.006.086-.003.171-.007A99.788 99.788 
+            0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157
+            -2.408L6.4 5.209z" />
+        </svg>
+        
+        </div>
+                    </div>
+                <div class="footer-column1" id="contact">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Hyderabad</li>
+                        <li> +91 9999999999</li>
+                        <li>telanganastatehackathon2025@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2k25 Telangana State Hackathon. All Rights Reserved.</p>
+            </div>
+        </div> 
+
+                </div>
+        </div>        
+
+</footer>
+  <!-- JavaScript for Toggle -->
+  <script>
+    const menuBtn = document.getElementById('mobileMenu');
+    const nav = document.getElementById('navBar');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+   
+</script>
+
+  
+</body>
+</html>

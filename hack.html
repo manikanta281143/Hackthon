@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P R F - Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            background-repeat: no-repeat;
+        }
+
+        .card {
+            background: linear-gradient(50deg, black, white, rgb(95, 88, 88));
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            border-radius: 6px;
+            padding: 8px;
+            width: 100%;
+            background-color: rgb(170, 222, 137);
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: black;
+            color: white;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registration Form</h2>
+    <form id="card">
+        
+        <label for="firstname">Name:</label>
+        <input type="text" id="firstname" name="firstname" placeholder="Name" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="number" id="phone" name="phone" placeholder="Phone Number" required>
+
+        <label for="email">Email ID:</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+        <label for="college">College or University</label>
+        <input type="text" id="college" name="college" placeholder="College or university">
+
+        <label for="resume">Upload Resume:</label>
+        <input type="file" id="resume" name="resume" required>
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<script>
+    document.getElementById("card").addEventListener("submit", function(event) {
+        event.preventDefault(); // Stop form from actually submitting
+        alert("✅ Form submitted successfully!");
+        this.reset(); // Clear all inputs
+    });
+</script>
+
+</body>
+</html>
